@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galang Bilal Farchan</title>
+<meta name="description" content="Solutions Architect and Fullstack Developer in Jakarta: selected projects and career story.">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 600;font-display:swap;src:url(fonts/inter-tight-latin.woff2) format("woff2")}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-400-latin.woff2) format("woff2")}
+/* VOICE  personal site for hiring managers: calm, exact, technical
+   IDEA   a framed sheet of grid paper with two views: Works, the evidence as cards and write-ups, and Story, the career as chapters on a time rail
+   PICTURE a serif sentence of introduction under a soft seafoam glow, the portrait beside it, cards of real screens with tag chips beneath
+   COLOUR the reef palette in two lights: deep water at night, mint paper by day; seafoam for actions and what is current, cyan for focus
+   TYPE   Newsreader for the sentence and chapter titles, Inter Tight for headings, Inter for text
+   LAYOUT one framed column with seams and corner marks; top bar holds the view switch, the name and the way to get in touch */
+:root{color-scheme:light;--bg:#f2f7f5;--panel:#ffffff;--raise:#e4efeb;--line:#cfe1db;--grid:rgba(13,122,95,.07);--ink:#0b2925;--soft:#3b5c56;--dusk:#4d6e68;--sea:#0d7a5f;--sea-hi:#075a46;--shallow:#0a7688;--on-sea:#ffffff;--c-a:#a3521d;--c-x:#7d6210;--c-h:#137c47;--aws:#9cc5bb;--glow-a:rgba(55,200,164,.42);--glow-b:rgba(116,213,228,.36);--backdrop:rgba(11,41,37,.6)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1a1d;--panel:#0f2b30;--raise:#13343a;--line:#1e4a4e;--grid:rgba(116,213,228,.045);--ink:#eaf7f4;--soft:#b3d0cc;--dusk:#7fb0a8;--sea:#37c8a4;--sea-hi:#6fdcbf;--shallow:#74d5e4;--on-sea:#06201b;--c-a:#e0a77a;--c-x:#e8d39a;--c-h:#13dd7c;--aws:#2e6466;--glow-a:rgba(55,200,164,.26);--glow-b:rgba(116,213,228,.16);--backdrop:rgba(4,14,16,.88)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1a1d;--panel:#0f2b30;--raise:#13343a;--line:#1e4a4e;--grid:rgba(116,213,228,.045);--ink:#eaf7f4;--soft:#b3d0cc;--dusk:#7fb0a8;--sea:#37c8a4;--sea-hi:#6fdcbf;--shallow:#74d5e4;--on-sea:#06201b;--c-a:#e0a77a;--c-x:#e8d39a;--c-h:#13dd7c;--aws:#2e6466;--glow-a:rgba(55,200,164,.26);--glow-b:rgba(116,213,228,.16);--backdrop:rgba(4,14,16,.88)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,var(--bg) linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px;background-color:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--shallow);color:var(--on-sea)}
+a{color:var(--ink);text-decoration-color:var(--sea);text-underline-offset:3px}
+a:hover{color:var(--sea-hi)}
+:focus-visible{outline:2px solid var(--shallow);outline-offset:3px;border-radius:4px}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-weight:500;font-size:clamp(30px,3.6vw,40px);margin-bottom:24px}
+h3{font-weight:500;font-size:clamp(22px,2.4vw,26px);margin-bottom:12px}
+h4{font-weight:500;font-size:20px;line-height:1.2;margin-bottom:10px}
+p{margin:0 0 14px;max-width:68ch}
+.soft{color:var(--soft)}
+.small{font-size:14px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:root{--pad:clamp(16px,4vw,44px);--frame:1200px}
+.frame{max-width:var(--frame);margin:0 auto;border-inline:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.sec{padding:clamp(32px,5vw,64px) var(--pad);position:relative}
+.seam{position:relative;border-top:1px solid var(--line)}
+.seam::before,.seam::after{content:"";position:absolute;top:-4px;width:7px;height:7px;border:1px solid var(--dusk);background:var(--bg)}
+.seam::before{left:-4px}.seam::after{right:-4px}
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:var(--frame);margin:0 auto;padding:8px var(--pad);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--panel);justify-self:start}
+.tabs button{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs button svg{width:15px;height:15px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.top .me{font-family:Newsreader,Georgia,serif;font-size:21px;text-decoration:none;white-space:nowrap}
+.top .act{display:flex;gap:8px;justify-self:end;align-items:center}
+.icon{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);cursor:pointer}
+.icon:hover{border-color:var(--shallow)}
+.icon svg{width:19px;height:19px}
+.icon[data-cur=dark] .i-moon,.icon[data-cur=light] .i-sun{display:none}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.dark:hover{background:var(--sea-hi);border-color:var(--sea-hi);color:var(--bg)}
+.hero{position:relative;overflow:hidden;padding-top:clamp(56px,9vw,120px)}
+.hero::before{content:"";position:absolute;inset:0 0 auto;height:min(420px,70%);background:radial-gradient(60% 70% at 50% 0,var(--glow-a),transparent 70%),radial-gradient(40% 60% at 78% 0,var(--glow-b),transparent 70%);pointer-events:none}
+.hero .grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:32px 56px;align-items:end}
+.lede{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(36px,5.2vw,66px);line-height:1.08;letter-spacing:-.015em;max-width:17ch;margin:0 0 28px}
+.lede em{font-style:normal;color:var(--sea)}
+.portrait{margin:0;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.portrait img{display:block;width:100%;height:auto;border-radius:16px}
+.sum{padding-block:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 48px;align-items:baseline}
+.sum .where{margin:0;color:var(--ink);font-size:17px}
+.sum p.lead{margin:0;color:var(--soft);font-size:16px;line-height:1.6}
+[role=tabpanel][hidden]{display:none}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.cards .col{display:grid;gap:16px}
+.card{display:block;position:relative;padding:6px;border:1px solid var(--line);border-radius:20px;background:var(--panel);text-decoration:none;color:inherit;transition:border-color .2s,transform .35s cubic-bezier(.16,1,.3,1)}
+.card:hover{border-color:var(--sea);transform:translateY(-2px)}
+.ph{display:block;aspect-ratio:var(--ar);border-radius:14px;overflow:hidden;background:var(--raise)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 22px 0}
+.ph.duo img{border-radius:14px 14px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.chips{position:absolute;left:18px;bottom:18px;right:18px;display:flex;flex-wrap:wrap;gap:6px}
+.chips b,.chips i{font:500 13px/1 Inter,sans-serif;padding:7px 10px;border-radius:8px;font-style:normal}
+.chips b{background:#ffffff;color:#0b2925}
+.chips i{background:rgba(10,26,29,.84);color:#eaf7f4}
+.notes{margin-top:clamp(40px,6vw,72px)}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.svc li{padding:22px 0;border-top:1px solid var(--line)}
+.svc h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}
+.svc p{color:var(--soft);margin:0}
+.see{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.see svg{width:16px;height:16px}
+.foot .big{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:clamp(30px,4.6vw,56px);line-height:1.1;letter-spacing:-.015em;overflow-wrap:anywhere;margin:0 0 14px}
+.foot .big a{text-decoration-thickness:1px}
+.foot .pitch{font-size:18px;color:var(--soft);margin-bottom:18px}
+.fig{position:relative;min-height:300px;margin-top:40px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig .go{cursor:pointer;outline:none}
+.fig .go:hover text:first-child,.fig .go:focus-visible text:first-child{fill:var(--sea-hi);text-decoration:underline}
+.fig .go:focus-visible rect{stroke:var(--shallow);stroke-width:2px}
+.route-h{position:absolute;right:0;top:-30px;margin:0}
+.now{animation:pulse 2.4s cubic-bezier(.16,1,.3,1) 3 forwards;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+@media(prefers-reduced-motion:reduce){.now{animation:none;opacity:0}}
+.chapter{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:0 40px}
+.rail{position:relative;border-right:1px solid var(--line);padding:46px 24px 0 0;text-align:right}
+.rail::after{content:"";position:absolute;right:-6px;top:56px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--dusk)}
+.chapter.cur .rail::after{background:var(--sea);border-color:var(--sea)}
+.chapter.next .rail{border-right-style:dashed}
+.rail .yr,.rail .rng{display:block;position:sticky}
+.rail .yr{top:84px;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.rail .rng{top:132px;margin-top:8px;font-size:13px;white-space:nowrap;color:var(--dusk);font-variant-numeric:tabular-nums}
+.chapter.cur .yr,.chapter.cur .rng{color:var(--sea)}
+.body{padding-block:40px 48px;border-bottom:1px solid var(--line)}
+.chapter:last-child .body{border-bottom:0}
+.body>h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.01em;font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.body>.at{color:var(--soft);margin-bottom:16px}
+.body>.lead{color:var(--ink);max-width:62ch}
+.pt{font-size:clamp(22px,2.4vw,26px);line-height:1.15;margin-bottom:12px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 40px;margin-top:20px;scroll-margin-top:84px;padding:clamp(18px,2.4vw,28px);background:var(--panel);border:1px solid var(--line);border-radius:14px;align-items:start}
+.also{margin-top:32px}
+.also h4{font:500 15px/1.4 Inter,sans-serif;letter-spacing:0;color:var(--dusk);margin:0 0 4px}
+.also ul{list-style:none;margin:0;padding:0}
+.also li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,14em);gap:4px 24px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.also li b{font-weight:500}
+.also li span{color:var(--soft)}
+.also .tech{color:var(--dusk);font-size:14px}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+.proj.flip .text{order:2}
+.proj ul{margin:0 0 18px;padding-left:20px}
+.proj li{margin-bottom:8px}
+.proj li::marker{color:var(--sea)}
+.lead{font-size:18px;line-height:1.55}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:14px;padding-top:14px;border-top:1px solid var(--line)}
+dt{color:var(--dusk)}
+dd{margin:0;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 48px;grid-column:1/-1}
+.media-nms{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.media-nms .stack2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-content:start}
+.arch{margin:0;position:relative}
+.arch .zoom{position:absolute;top:14px;right:14px;z-index:1;min-height:40px;padding:0 16px;font-size:14px}
+.archwrap svg{cursor:zoom-in}
+.archwrap{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px;scrollbar-color:var(--dusk) transparent}
+.archwrap svg{display:block;width:100%;min-width:840px;height:auto;font-family:Inter,sans-serif}
+.wl{paint-order:stroke;stroke:var(--raise);stroke-width:5px;stroke-linejoin:round}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 2px 0;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.key i.m{background:var(--shallow)}.key i.l{background:var(--sea)}.key i.a{background:var(--c-a)}.key i.x{background:var(--c-x)}.key i.h{background:var(--c-h)}
+.key .note{flex-basis:100%;color:var(--dusk)}
+.shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.shot img{display:block;width:100%;height:auto}
+.shot:hover{border-color:var(--dusk)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--soft);padding:8px 2px 0}
+.thumbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.phones{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--dusk) transparent}
+.phones figure{flex:0 0 min(210px,62%);scroll-snap-align:start}
+.phones .shot{border-radius:18px}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.count{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;min-width:3.5em}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--shallow);color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.4;cursor:default;border-color:var(--line)}
+.btn.main{background:var(--sea);border-color:var(--sea);color:var(--on-sea)}
+.btn.main:hover{background:var(--sea-hi);border-color:var(--sea-hi);color:var(--on-sea)}
+.btn svg{width:16px;height:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 16px}
+.demo{font-size:14px;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:18px}
+.demo code{color:var(--ink);font-size:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:500;text-align:left;color:var(--dusk);font-size:14px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--soft)}
+td:first-child{color:var(--ink);font-weight:500}
+.rows div{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
+.rows .k{color:var(--dusk);font-size:15px}
+.rows .v{color:var(--ink)}
+.rows .v span{display:block;color:var(--soft);font-size:14px}
+footer{background:none}
+footer .big{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(28px,4.4vw,52px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere;margin:0 0 10px}
+footer .big a{text-decoration-thickness:1px}
+footer .pitch{font-size:18px;color:var(--soft);margin-bottom:18px}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:12px;max-width:min(1400px,94vw);max-height:92vh}
+dialog::backdrop{background:var(--backdrop)}
+dialog img{display:block;max-width:100%;max-height:74vh;margin:0 auto;border-radius:6px}
+#lbBox{overflow:auto;max-height:80vh}
+@media(max-width:600px){#lbBox{max-height:62vh}dialog{overflow:auto}}
+#lbBox svg{display:block;width:min(1360px,90vw);min-width:900px;height:auto;margin:0 auto;font-family:Inter,sans-serif}
+dialog .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:10px}
+dialog .bar span{flex:1 1 16em}
+@media(max-width:900px){.proj,.proj.flip{grid-template-columns:minmax(0,1fr)}.proj.flip .text{order:0}.rows{grid-template-columns:minmax(0,1fr)}.also li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .grid{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;max-width:180px}.sum{grid-template-columns:minmax(0,1fr)}.cards,.svc{grid-template-columns:minmax(0,1fr)}.cols,.media-nms,.media-nms .stack2{grid-template-columns:minmax(0,1fr)}.rows div{grid-template-columns:minmax(0,1fr)}.chapter{grid-template-columns:3.6rem minmax(0,1fr);gap:0 18px}.rail{padding:40px 14px 0 0}.rail .yr{font-size:20px;letter-spacing:-.01em;position:static}.rail .rng{display:none}.rail::after{top:44px}.body{padding-block:34px 40px}.proj{padding:14px}}
+@media(max-width:640px){.top .in{grid-template-columns:auto 1fr}.top .me{display:none}.tabs button{padding:0 11px}.top .act .btn{padding:0 14px}.thumbs{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ext" viewBox="0 0 16 16"><path d="M9 2h5v5M14 2L7 9M12 10v4H2V4h4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-route" viewBox="0 0 16 16"><circle cx="3.5" cy="12.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="3.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 12.5H10a2.5 2.5 0 0 0 0-5H6a2.5 2.5 0 0 1 0-5h4.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.2M10 16v2.2M1.8 10H4M16 10h2.2M4.2 4.2l1.6 1.6M14.2 14.2l1.6 1.6M4.2 15.8l1.6-1.6M14.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 20 20"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="top"><div class="in">
+  <div class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="t-works" aria-controls="works" aria-selected="true"><svg aria-hidden="true"><use href="#i-grid"/></svg>Works</button>
+    <button type="button" role="tab" id="t-story" aria-controls="story" aria-selected="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-route"/></svg>Story</button>
+  </div>
+  <a class="me" href="#top">Galang Bilal Farchan</a>
+  <div class="act">
+    <button class="icon" type="button" id="theme" aria-label="Switch theme"><svg class="i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <a class="btn dark" href="#contact">Let's chat</a>
+  </div>
+</div></div>
+<div class="frame">
+<header class="sec hero" id="top">
+  <div class="grid">
+    <div>
+      <h1 class="lede">Hi, I'm Galang, a solutions architect who designs the systems a business runs on, <em>then builds them.</em></h1>
+      <div class="btns"><a class="btn dark" href="mailto:galangbilal@ymail.com">Email me <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn" href="https://www.linkedin.com/in/galang-bilal-farchan" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <figure class="portrait"><img src="img/me.webp" width="560" height="700" alt="Portrait of Galang Bilal Farchan in a white polo shirt and clear glasses, arms crossed, smiling" fetchpriority="high" decoding="async"></figure>
+  </div>
+</header>
+<div class="seam"></div>
+<div class="sec sum" style="padding-block:24px">
+  <p class="where">Jakarta, Indonesia (UTC+7). <span id="itY">8</span> years in IT, <span id="yrs">6+</span> building software.</p>
+  <p class="lead">At GK Group I design integration, system evaluation and infrastructure monitoring across business units, and I prove each design with a working prototype before it ships. Before that I spent six years building ASP.NET Core, Vue.js, React and Odoo systems, and I still write the API and integration code when it's needed.</p>
+</div>
+<div class="seam"></div>
+<main>
+<section class="sec" id="works" role="tabpanel" aria-labelledby="t-works" data-view="works">
+  <h2>Selected work</h2>
+    <div class="cards">
+      <div class="col">
+      <a class="card" href="#p-nms" aria-label="Network monitoring platform on AWS: read the project"><span class="ph" style="--ar:16/10"><img src="img/nms-firewall.webp" width="800" height="440" alt="" decoding="async"></span><span class="chips" aria-hidden="true"><b>Network monitoring</b><i>AWS</i><i>Observability</i></span></a>
+      <a class="card" href="#p-ams" aria-label="IT asset management on Snipe-IT: read the project"><span class="ph" style="--ar:4/3"><img src="img/ams.webp" width="790" height="566" alt="" decoding="async"></span><span class="chips" aria-hidden="true"><b>Asset management</b><i>Laravel</i><i>Docker</i></span></a>
+      </div>
+      <div class="col">
+      <a class="card" href="#p-pis" aria-label="Plantation information system on Odoo: read the project"><span class="ph duo" style="--ar:1/1"><img src="img/pis-home.webp" width="560" height="1131" alt="" decoding="async"><img src="img/pis-rkh.webp" width="560" height="1131" alt="" decoding="async"></span><span class="chips" aria-hidden="true"><b>Plantation system</b><i>Odoo</i><i>Offline mobile</i></span></a>
+      <a class="card" href="#p-erp" aria-label="Laras, an ERP for distribution companies: read the project"><span class="ph" style="--ar:16/10"><img src="img/erp-dashboard.webp" width="1440" height="900" alt="" decoding="async"></span><span class="chips" aria-hidden="true"><b>Laras ERP</b><i>.NET</i><i>Vue</i><i>Live demo</i></span></a>
+      </div>
+    </div>
+  <div class="notes">
+  <article class="proj" id="p-nms">
+    <div class="cols">
+      <div class="text">
+        <h3 class="pt">Network monitoring platform on AWS</h3>
+        <p class="lead">The group's network devices had no monitoring, and logs reached the security team only in part. I designed and built one platform for metrics, logs and alerts across multiple sites, and I operate it day to day.</p>
+        <dl><dt>Role</dt><dd>Solutions Architect, GK Group</dd><dt>When</dt><dd>2026, in production</dd><dt>Scope</dt><dd>Firewalls, managed switches and wireless access points across multiple sites</dd><dt>Stack</dt><dd>AWS, Prometheus, Grafana, Loki, Alertmanager, Python, PostgreSQL</dd></dl>
+      </div>
+      <ul>
+        <li><b>Metrics.</b> Prometheus exporters poll every device over the existing site-to-site VPN. Nothing extra runs on site.</li>
+        <li><b>Logs.</b> Device logs flow into Loki. A custom Python poller adds security events from an external API, and existing log forwarding to the security team keeps working.</li>
+        <li><b>Alerts.</b> Metric and log rules go to Alertmanager, which notifies the IT team by email and chat.</li>
+        <li><b>Monitoring the monitor.</b> An external heartbeat, cloud status alarms and daily snapshots catch failures of the platform itself.</li>
+        <li><b>Reports.</b> Grafana dashboards rendered to PDF and emailed to IT on a schedule.</li>
+      </ul>
+    </div>
+
+    <div class="media-nms">
+      <figure class="arch">
+        <button class="btn zoom" type="button">View full size</button>
+        <div class="archwrap" tabindex="0" aria-label="Architecture diagram, scroll sideways on small screens"><svg viewBox="0 0 1160 844" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">Network monitoring architecture</title><desc id="arch-d">Firewalls, switches and wireless access points at the head office and a branch site send metrics and syslog over a site-to-site VPN to a collector instance in a private AWS subnet. There, Prometheus stores metrics and Loki stores logs, with log chunks kept in S3. Alert rules on both feed Alertmanager, which notifies the IT team by email and team chat. Grafana on a second instance queries both, keeps its settings in PostgreSQL on a third instance, and is reached through a single sign-on access proxy. A heartbeat monitor in a separate VPC checks the pipeline through a transit gateway, and AWS status alarms and daily snapshots protect the platform itself.</desc><defs><marker id="ah-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--shallow)"/></marker><marker id="ah-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--sea)"/></marker><marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--c-a)"/></marker><marker id="ah-x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--c-x)"/></marker><marker id="ah-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--c-h)"/></marker><marker id="ah-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="var(--dusk)"/></marker></defs><rect x="20" y="16" width="840" height="150" rx="12" fill="transparent" stroke="var(--line)" stroke-dasharray="5 5"/><text x="34" y="38" font-size="15" font-weight="600" fill="var(--ink)">On-premises sites</text><rect x="36" y="52" width="400" height="100" rx="12" fill="var(--panel)" stroke="var(--line)"/><text x="50" y="74" font-size="13.5" font-weight="600" fill="var(--ink)">Head office</text><rect x="452" y="52" width="392" height="100" rx="12" fill="var(--panel)" stroke="var(--line)"/><text x="466" y="74" font-size="13.5" font-weight="600" fill="var(--ink)">Branch site</text><rect x="48" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="60" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="78" y="102" font-size="14" font-weight="600" fill="var(--ink)">Firewall</text><text x="60" y="122" font-size="12.5" fill="var(--soft)">API, syslog</text><rect x="176" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="188" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="206" y="102" font-size="14" font-weight="600" fill="var(--ink)">Switches</text><text x="188" y="122" font-size="12.5" fill="var(--soft)">SNMP, syslog</text><rect x="304" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="316" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="334" y="102" font-size="14" font-weight="600" fill="var(--ink)">Wireless APs</text><text x="316" y="122" font-size="12.5" fill="var(--soft)">controller, syslog</text><rect x="464" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="476" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="494" y="102" font-size="14" font-weight="600" fill="var(--ink)">Firewall</text><text x="476" y="122" font-size="12.5" fill="var(--soft)">API, syslog</text><rect x="592" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="604" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="622" y="102" font-size="14" font-weight="600" fill="var(--ink)">Switches</text><text x="604" y="122" font-size="12.5" fill="var(--soft)">SNMP, syslog</text><rect x="720" y="80" width="120" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="732" y="93" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="750" y="102" font-size="14" font-weight="600" fill="var(--ink)">Wireless APs</text><text x="732" y="122" font-size="12.5" fill="var(--soft)">controller, syslog</text><rect x="20" y="190" width="840" height="640" rx="12" fill="var(--raise)" stroke="var(--aws)"/><text x="34" y="212" font-size="15" font-weight="600" fill="var(--ink)">AWS</text><rect x="36" y="218" width="524" height="530" rx="12" fill="transparent" stroke="var(--line)"/><text x="50" y="240" font-size="15" font-weight="600" fill="var(--ink)">Private subnet</text><rect x="52" y="246" width="492" height="360" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="66" y="268" font-size="13.5" font-weight="600" fill="var(--ink)">Instance 1: collect, store, alert</text><rect x="68" y="276" width="202" height="98" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="80" y="289" width="10" height="10" rx="3" fill="var(--shallow)"/><text x="98" y="298" font-size="14" font-weight="600" fill="var(--ink)">Collectors</text><text x="80" y="318" font-size="12.5" fill="var(--soft)">SNMP and firewall exporters</text><text x="80" y="335" font-size="12.5" fill="var(--soft)">wireless controller poller</text><text x="80" y="352" font-size="12.5" fill="var(--soft)">probes, host metrics</text><rect x="300" y="276" width="228" height="98" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="312" y="289" width="10" height="10" rx="3" fill="var(--sea)"/><text x="330" y="298" font-size="14" font-weight="600" fill="var(--ink)">Log capture</text><text x="312" y="318" font-size="12.5" fill="var(--soft)">syslog listener per device type</text><text x="312" y="335" font-size="12.5" fill="var(--soft)">security-event poller (Python)</text><text x="312" y="352" font-size="12.5" fill="var(--soft)">written to local log files</text><rect x="68" y="404" width="202" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="80" y="417" width="10" height="10" rx="3" fill="var(--shallow)"/><text x="98" y="426" font-size="14" font-weight="600" fill="var(--ink)">Prometheus</text><rect x="300" y="404" width="104" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="312" y="417" width="10" height="10" rx="3" fill="var(--sea)"/><text x="330" y="426" font-size="14" font-weight="600" fill="var(--ink)">Alloy</text><rect x="414" y="404" width="114" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="426" y="417" width="10" height="10" rx="3" fill="var(--sea)"/><text x="444" y="426" font-size="14" font-weight="600" fill="var(--ink)">Forwarder</text><rect x="300" y="480" width="228" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="312" y="493" width="10" height="10" rx="3" fill="var(--sea)"/><text x="330" y="502" font-size="14" font-weight="600" fill="var(--ink)">Loki + ruler</text><rect x="68" y="544" width="202" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="80" y="557" width="10" height="10" rx="3" fill="var(--c-a)"/><text x="98" y="566" font-size="14" font-weight="600" fill="var(--ink)">Alertmanager</text><rect x="300" y="544" width="228" height="46" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="312" y="557" width="10" height="10" rx="3" fill="var(--c-a)"/><text x="330" y="566" font-size="14" font-weight="600" fill="var(--ink)">Mail relay</text><rect x="52" y="636" width="238" height="100" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="66" y="658" font-size="13.5" font-weight="600" fill="var(--ink)">Instance 2: dashboards</text><rect x="64" y="666" width="214" height="58" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="76" y="679" width="10" height="10" rx="3" fill="var(--c-x)"/><text x="94" y="688" font-size="14" font-weight="600" fill="var(--ink)">Grafana</text><text x="76" y="708" font-size="12.5" fill="var(--soft)">dashboards, scheduled PDFs</text><rect x="306" y="636" width="238" height="100" rx="12" fill="var(--bg)" stroke="var(--line)"/><text x="320" y="658" font-size="13.5" font-weight="600" fill="var(--ink)">Instance 3: config store</text><rect x="318" y="666" width="214" height="58" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="330" y="679" width="10" height="10" rx="3" fill="var(--dusk)"/><text x="348" y="688" font-size="14" font-weight="600" fill="var(--ink)">PostgreSQL</text><text x="330" y="708" font-size="12.5" fill="var(--soft)">Grafana database</text><rect x="576" y="218" width="268" height="104" rx="12" fill="transparent" stroke="var(--line)"/><text x="590" y="240" font-size="13.5" font-weight="600" fill="var(--ink)">Monitoring VPC</text><rect x="590" y="246" width="240" height="64" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="602" y="259" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="620" y="268" font-size="14" font-weight="600" fill="var(--ink)">Heartbeat monitor</text><text x="602" y="288" font-size="12.5" fill="var(--soft)">probes the alert pipeline itself</text><rect x="600" y="372" width="220" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="612" y="385" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="630" y="394" font-size="14" font-weight="600" fill="var(--ink)">Transit gateway</text><rect x="576" y="456" width="268" height="64" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="588" y="469" width="10" height="10" rx="3" fill="var(--sea)"/><text x="606" y="478" font-size="14" font-weight="600" fill="var(--ink)">S3 bucket</text><text x="588" y="498" font-size="12.5" fill="var(--soft)">log chunks, tiered by age</text><rect x="576" y="636" width="268" height="180" rx="12" fill="transparent" stroke="var(--line)"/><text x="590" y="658" font-size="13.5" font-weight="600" fill="var(--ink)">AWS safeguards</text><rect x="590" y="664" width="240" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="602" y="677" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="620" y="686" font-size="14" font-weight="600" fill="var(--ink)">Instance status alarm</text><rect x="590" y="718" width="240" height="40" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="602" y="731" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="620" y="740" font-size="14" font-weight="600" fill="var(--ink)">Notification topic</text><rect x="590" y="768" width="240" height="36" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="602" y="781" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="620" y="790" font-size="14" font-weight="600" fill="var(--ink)">Daily snapshots</text><rect x="876" y="190" width="264" height="640" rx="12" fill="transparent" stroke="var(--line)"/><text x="890" y="212" font-size="15" font-weight="600" fill="var(--ink)">Outside</text><rect x="890" y="218" width="236" height="42" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="231" width="10" height="10" rx="3" fill="var(--c-x)"/><text x="920" y="240" font-size="14" font-weight="600" fill="var(--ink)">IT team</text><rect x="890" y="270" width="236" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="283" width="10" height="10" rx="3" fill="var(--c-x)"/><text x="920" y="292" font-size="14" font-weight="600" fill="var(--ink)">Access proxy</text><text x="902" y="312" font-size="12.5" fill="var(--soft)">single sign-on, outbound tunnel</text><rect x="890" y="340" width="236" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="353" width="10" height="10" rx="3" fill="var(--sea)"/><text x="920" y="362" font-size="14" font-weight="600" fill="var(--ink)">Endpoint security</text><text x="902" y="382" font-size="12.5" fill="var(--soft)">events pulled over API</text><rect x="890" y="412" width="236" height="60" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="425" width="10" height="10" rx="3" fill="var(--sea)"/><text x="920" y="434" font-size="14" font-weight="600" fill="var(--ink)">Security analytics</text><text x="902" y="454" font-size="12.5" fill="var(--soft)">logs forwarded in</text><rect x="890" y="534" width="236" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="547" width="10" height="10" rx="3" fill="var(--c-a)"/><text x="920" y="556" font-size="14" font-weight="600" fill="var(--ink)">Email</text><rect x="890" y="584" width="236" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="597" width="10" height="10" rx="3" fill="var(--c-a)"/><text x="920" y="606" font-size="14" font-weight="600" fill="var(--ink)">Team chat</text><rect x="890" y="716" width="236" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><rect x="902" y="729" width="10" height="10" rx="3" fill="var(--c-h)"/><text x="920" y="738" font-size="14" font-weight="600" fill="var(--ink)">On-call email</text><path d="M170,152 L170,276" fill="none" stroke="var(--shallow)" stroke-width="1.8" marker-end="url(#ah-m)"/><text class="wl" x="178" y="212" font-size="12" font-weight="600" fill="var(--shallow)" text-anchor="start">SNMP, API, ping</text><path d="M414,152 L414,276" fill="none" stroke="var(--sea)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-l)"/><text class="wl" x="422" y="212" font-size="12" font-weight="600" fill="var(--sea)" text-anchor="start">syslog push</text><rect x="250" y="172" width="148" height="22" rx="11" fill="var(--panel)" stroke="var(--line)"/><text x="324" y="187" font-size="12" fill="var(--soft)" text-anchor="middle">site-to-site VPN</text><path d="M169,374 L169,404" fill="none" stroke="var(--shallow)" stroke-width="1.8" marker-end="url(#ah-m)"/><path d="M352,374 L352,404" fill="none" stroke="var(--sea)" stroke-width="1.8" marker-end="url(#ah-l)"/><path d="M470,374 L470,404" fill="none" stroke="var(--sea)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-l)"/><path d="M352,450 L352,480" fill="none" stroke="var(--sea)" stroke-width="1.8" marker-end="url(#ah-l)"/><path d="M528,503 L576,503" fill="none" stroke="var(--sea)" stroke-width="1.8" marker-end="url(#ah-l)"/><path d="M169,450 L169,544" fill="none" stroke="var(--c-a)" stroke-width="1.8" marker-end="url(#ah-a)"/><text class="wl" x="177" y="500" font-size="12" font-weight="600" fill="var(--c-a)" text-anchor="start">rules</text><path d="M300,512 L240,512 L240,544" fill="none" stroke="var(--c-a)" stroke-width="1.8" marker-end="url(#ah-a)"/><text class="wl" x="248" y="534" font-size="12" font-weight="600" fill="var(--c-a)" text-anchor="start">log rules</text><path d="M270,567 L300,567" fill="none" stroke="var(--c-a)" stroke-width="1.8" marker-end="url(#ah-a)"/><path d="M528,556 L890,556" fill="none" stroke="var(--c-a)" stroke-width="1.8" marker-end="url(#ah-a)"/><text class="wl" x="700" y="550" font-size="12" font-weight="600" fill="var(--c-a)" text-anchor="middle">email</text><path d="M100,590 L100,606 L890,606" fill="none" stroke="var(--c-a)" stroke-width="1.8" marker-end="url(#ah-a)"/><text class="wl" x="700" y="600" font-size="12" font-weight="600" fill="var(--c-a)" text-anchor="middle">webhook</text><path d="M528,440 L890,440" fill="none" stroke="var(--sea)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-l)"/><text class="wl" x="700" y="434" font-size="12" font-weight="600" fill="var(--sea)" text-anchor="middle">forward</text><path d="M890,370 L548,370 L548,340 L528,340" fill="none" stroke="var(--sea)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-l)"/><path d="M710,310 L710,372" fill="none" stroke="var(--c-h)" stroke-width="1.8" stroke-dasharray="2 4" marker-end="url(#ah-h)"/><path d="M600,394 L544,394" fill="none" stroke="var(--c-h)" stroke-width="1.8" stroke-dasharray="2 4" marker-end="url(#ah-h)"/><text class="wl" x="592" y="388" font-size="12" font-weight="600" fill="var(--c-h)" text-anchor="end">health checks</text><path d="M1008,260 L1008,270" fill="none" stroke="var(--c-x)" stroke-width="1.8" marker-end="url(#ah-x)"/><path d="M890,290 L830,290" fill="none" stroke="var(--c-x)" stroke-width="1.8" marker-end="url(#ah-x)"/><text class="wl" x="860" y="284" font-size="12" font-weight="600" fill="var(--c-x)" text-anchor="middle">HTTPS</text><path d="M1126,300 L1150,300 L1150,822 L171,822 L171,724" fill="none" stroke="var(--c-x)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-x)"/><text class="wl" x="660" y="816" font-size="12" font-weight="600" fill="var(--c-x)" text-anchor="middle">tunnel to Grafana for signed-in staff</text><path d="M130,666 L130,606" fill="none" stroke="var(--c-x)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-x)"/><text class="wl" x="138" y="628" font-size="12" font-weight="600" fill="var(--c-x)" text-anchor="start">query metrics and logs</text><path d="M278,695 L318,695" fill="none" stroke="var(--dusk)" stroke-width="1.8" marker-end="url(#ah-n)"/><path d="M710,704 L710,718" fill="none" stroke="var(--c-h)" stroke-width="1.8" marker-end="url(#ah-h)"/><path d="M830,738 L890,738" fill="none" stroke="var(--c-h)" stroke-width="1.8" marker-end="url(#ah-h)"/></svg></div>
+        <figcaption class="key"><span><i class="m"></i>Metrics</span><span><i class="l"></i>Logs</span><span><i class="a"></i>Alerts</span><span><i class="x"></i>Access and query</span><span><i class="h"></i>Safeguards</span><span class="note">Dashed: pushed or forwarded. Dotted: health checks. Simplified; addresses, vendors and sizing left out.</span></figcaption>
+      </figure>
+      <div class="stack2">
+        <figure><button class="shot" type="button"><img decoding="async" src="img/nms-firewall.webp" width="800" height="440" alt="Firewall dashboard with internet availability, ISP and VPN tunnel status, and upload and download totals and peaks; labels blurred"></button><figcaption>Firewall dashboard: availability, VPN tunnels, throughput. Labels blurred.</figcaption></figure>
+        <figure><button class="shot" type="button"><img decoding="async" src="img/nms-switch.webp" width="800" height="312" alt="Switch dashboard with CPU usage over time, temperature and memory usage per switch; labels blurred"></button><figcaption>Switch dashboard: CPU, temperature, memory. Labels blurred.</figcaption></figure>
+      </div>
+    </div>
+  </article>
+  <article class="proj" id="p-pis">
+    <div class="text">
+      <h3 class="pt">Plantation information system on Odoo</h3>
+      <p class="lead">Field teams plan, record and approve nursery and estate work on their phones, even without signal. I designed the schema and backend so new plantation modules plug in without rework, and led the team that built it.</p>
+      <ul>
+        <li>Three custom Odoo 18 addons. A base module holds master data, a generic approval engine, role permissions, the audit log and token auth for mobile. Nursery and Planning build on it.</li>
+        <li><b>Nursery</b> follows each seed batch through selection, pre-nursery, transplanting and main nursery to registered palms with QR codes. A per-batch stock ledger flags discrepancies instead of hiding them.</li>
+        <li><b>Planning</b> covers daily work plans (RKH) and foremen's daily reports (LHM) with workers, machines and materials, multi-step approval, and PDF and Excel output.</li>
+        <li>Works offline: an app on Odoo's OWL framework caches data on the phone and syncs safely when signal returns, so a record is never saved twice and deletions reach every device. The interface is in Indonesian and English.</li>
+        <li>Ran sprint planning, task allocation and code review for 7 engineers, which made delivery 30% faster.</li>
+      </ul>
+      <dl><dt>Role</dt><dd>Fullstack Developer and team lead, PT. Sumber Solusi Hebat</dd><dt>When</dt><dd>Apr 2025 – Mar 2026</dd><dt>Stack</dt><dd>Odoo 18, Python, PostgreSQL, OWL, JavaScript, PWA, Docker, GitHub Actions</dd></dl>
+    </div>
+    <div>
+      <div class="phones" id="phones" tabindex="0" aria-label="App screens, scroll sideways">
+        <figure><button class="shot" type="button"><img decoding="async" src="img/pis-home.webp" width="560" height="1131" alt="Mobile home screen with module shortcuts, master data sync status and work plans waiting for approval"></button><figcaption>Home: sync status and the approval queue.</figcaption></figure>
+        <figure><button class="shot" type="button"><img decoding="async" src="img/pis-rkh.webp" width="560" height="1131" alt="Daily work plan detail with activities, worker counts, plots and approval progress, with Revise and Approve buttons"></button><figcaption>Daily work plan with step-by-step approval.</figcaption></figure>
+        <figure><button class="shot" type="button"><img decoding="async" src="img/pis-nursery.webp" width="560" height="1131" alt="Nursery dashboard with palm counts in pre-nursery and main nursery, active beds and plots, and the batch list"></button><figcaption>Nursery dashboard and batches.</figcaption></figure>
+        <figure><button class="shot" type="button"><img decoding="async" src="img/pis-qr.webp" width="560" height="1131" alt="QR generator listing palm QR codes by status with a print button"></button><figcaption>QR codes for palms, locations and machines.</figcaption></figure>
+      </div>
+      <div class="pager"><button class="btn" type="button" id="prev" aria-label="Previous screen">Prev</button><button class="btn" type="button" id="next" aria-label="Next screen">Next</button><span class="count" id="count" aria-live="polite">1 / 4</span><span class="small">Names, IDs, figures and the client logo are blurred.</span></div>
+    </div>
+  </article>
+  <article class="proj flip" id="p-erp">
+    <div class="text">
+      <h3 class="pt">Laras, an ERP for distribution companies</h3>
+      <p class="lead">A multi-tenant ERP I built at PT. Sahassa Panca Manunggal for purchasing, sales, inventory, accounting and finance. In 2026 I moved it to .NET 10 and put it online as a public demo.</p>
+      <ul>
+        <li>Each tenant gets its own SQL Server database, migrated and seeded on startup, behind a shared catalog of tenants and users.</li>
+        <li>Complete document flows with approvals: order, delivery or receipt, invoice, return. Includes receivable and payable aging.</li>
+        <li>Transactions post to the ledger automatically, feeding the trial balance, balance sheet, income statement and month-end closing.</li>
+        <li>JWT auth with per-role menu and action permissions. Also covers fixed assets, expedition, attendance, and mobile sales and warehouse endpoints.</li>
+        <li>Raised operational efficiency by 25% and cut manual data processing by 40%.</li>
+      </ul>
+      <div class="btns"><a class="btn main" href="https://erp-frontend.verano.workers.dev" target="_blank" rel="noopener">Open live demo <svg aria-hidden="true"><use href="#ext"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(opens in a new tab)</span></a><a class="btn" href="https://github.com/summerino/erp-api" target="_blank" rel="noopener">API source</a><a class="btn" href="https://github.com/summerino/erp-frontend" target="_blank" rel="noopener">Frontend source</a></div>
+      <div class="demo">Demo login <code>demo@erp.dev</code> / <code>demo1234</code>. The demo opens in a new tab. Its data resets daily at 03:00 WIB, and the first visit can take up to a minute while the server wakes; the screenshots here show the same screens.</div>
+      <dl><dt>Role</dt><dd>Software Engineer</dd><dt>When</dt><dd>2020 – 2024, revived 2026</dd><dt>Stack</dt><dd>ASP.NET Core (.NET 10), EF Core, SQL Server, Vue 2.7, Vuetify, Chart.js, Docker, Cloudflare Workers</dd></dl>
+    </div>
+    <div>
+      <figure><button class="shot" type="button"><img decoding="async" src="img/erp-dashboard.webp" width="1440" height="900" alt="Laras dashboard with three-month sales and purchases, overdue receivables, a sales versus purchases chart and an approval queue"></button><figcaption>Dashboard: sales against purchases, overdue receivables, approval queue.</figcaption></figure>
+      <div class="thumbs">
+        <figure><button class="shot" type="button"><img decoding="async" src="img/erp-invoice.webp" width="1440" height="900" alt="Sales invoice list with search, filters and status"></button><figcaption>Sales invoices.</figcaption></figure>
+        <figure><button class="shot" type="button"><img decoding="async" src="img/erp-coa.webp" width="1440" height="900" alt="Chart of accounts tree"></button><figcaption>Chart of accounts.</figcaption></figure>
+      </div>
+    </div>
+  </article>
+  <article class="proj" id="p-ams">
+    <div class="text">
+      <h3 class="pt">IT asset management on Snipe-IT</h3>
+      <p class="lead">One register for hardware and licenses across business units, customised to the group's handover process without forking the upstream app.</p>
+      <ul>
+        <li>A group-wide asset tag format, plus handover documents (BAST) generated as PDF in the approved layout and signed in Odoo Sign.</li>
+        <li>License-expiry reminders every week and check-in reminders every day, sent by email and chat.</li>
+        <li>Each customisation is a single-file override mounted into the official Docker image and tracked in git with upstream baselines and per-file patches, so an upgrade is a scripted rebase.</li>
+      </ul>
+      <dl><dt>Role</dt><dd>Solutions Architect, GK Group</dd><dt>When</dt><dd>2026</dd><dt>Stack</dt><dd>Snipe-IT (Laravel, PHP), Docker, MySQL, AWS S3, webhooks</dd></dl>
+    </div>
+    <figure><button class="shot" type="button"><img decoding="async" src="img/ams.webp" width="790" height="566" alt="Asset management dashboard with asset, license and people totals, assets by status, condition, assets per location and license compliance; figures blurred"></button><figcaption>Dashboard: assets by status, condition, location and license compliance. Figures blurred.</figcaption></figure>
+  </article>
+  </div>
+</section>
+<section class="sec" id="story" role="tabpanel" aria-labelledby="t-story" data-view="story" hidden>
+  <h2>The story so far</h2>
+  <div class="fig" id="route"><p class="small route-h">Select a role to jump to its chapter.</p><svg id="routeSvg" role="group" aria-label="Career timeline from 2018 to now: IT Support at Karya Tuban Cemerlang, then software engineering roles at Inti Kreasi Teknindo, Sahassa Panca Manunggal and Inovasi Dinamika Solusi, Fullstack Developer at Sumber Solusi Hebat, and Solutions Architect at GK Group since February 2026."></svg></div>
+  <section class="chapter" id="ch-school" aria-labelledby="ch-school-h">
+    <div class="rail"><span class="yr">2013</span><span class="rng">2013 – 2017</span></div>
+    <div class="body">
+      <h3 id="ch-school-h">Learning how networks fit together</h3>
+      <p class="at">SMK Negeri 3 Bogor, then Universitas Indonesia</p>
+      <p class="lead">Computer and network engineering at vocational school, then a diploma at Universitas Indonesia's CEP-CCIT, Faculty of Engineering, finished with a GPA of 3.49 out of 4.00.</p>
+    </div>
+  </section>
+  <section class="chapter" id="ch-kt" aria-labelledby="ch-kt-h">
+    <div class="rail"><span class="yr">2018</span><span class="rng">Feb 2018 – Jan 2019</span></div>
+    <div class="body">
+      <h3 id="ch-kt-h">Keeping a company's computers running</h3>
+      <p class="at">IT Support, PT. Karya Tuban Cemerlang, Jakarta</p>
+      <p class="lead">Kept company computers running, installed and configured hardware and software, and resolved technical issues.</p>
+    </div>
+  </section>
+  <section class="chapter" id="ch-ikt" aria-labelledby="ch-ikt-h">
+    <div class="rail"><span class="yr">2019</span><span class="rng">Jul – Dec 2019</span></div>
+    <div class="body">
+      <h3 id="ch-ikt-h">A first development role</h3>
+      <p class="at">Software Engineer, PT. Inti Kreasi Teknindo, Jakarta</p>
+      <p class="lead">Extended an ERP on ASP.NET Framework and built workflow engine applications.</p>
+      <div class="also"><h4>Also in this chapter</h4><ul><li><b>Workflow engine applications</b><span>Configurable approval workflows tied into existing systems; processes 35% leaner.</span><span class="tech">ASP.NET Framework (C#), SQL Server</span></li><li><b>ERP maintenance</b><span>Extended modules and fixed faults before users hit them; reliability up 30%.</span><span class="tech">ASP.NET Framework (C#), SQL Server</span></li></ul></div>
+    </div>
+  </section>
+  <section class="chapter" id="ch-sahassa" aria-labelledby="ch-sahassa-h">
+    <div class="rail"><span class="yr">2020</span><span class="rng">Aug 2020 – May 2024</span></div>
+    <div class="body">
+      <h3 id="ch-sahassa-h">Four years of finance and HR systems</h3>
+      <p class="at">Software Engineer, PT. Sahassa Panca Manunggal, Jakarta</p>
+      <p class="lead">Nearly four years building the systems a business runs on: an ERP, an HR information system, an anti-money laundering application and the data pipelines between them.</p>
+      <p class="see"><a class="btn" href="#p-erp">Laras ERP, in Works <svg aria-hidden="true"><use href="#arr"/></svg></a></p>
+      <div class="also"><h4>Also in this chapter</h4><ul><li><b>Human resource information system</b><span>Employee records and HR processes in one system; data retrieval 40% faster.</span><span class="tech">Vue, ASP.NET Core, SQL Server</span></li><li><b>Anti-money laundering application</b><span>Compliance reporting and case review; reporting accuracy up 35%, review time down 20%.</span><span class="tech">ASP.NET (VB), SQL Server</span></li><li><b>Data integration pipelines</b><span>Integration and transformation pipelines between business systems.</span><span class="tech">Microsoft SSIS</span></li></ul></div>
+    </div>
+  </section>
+  <section class="chapter" id="ch-ids" aria-labelledby="ch-ids-h">
+    <div class="rail"><span class="yr">2024</span><span class="rng">Sep – Dec 2024</span></div>
+    <div class="body">
+      <h3 id="ch-ids-h">Procurement in one place</h3>
+      <p class="at">Software Engineer, PT. Inovasi Dinamika Solusi</p>
+      <p class="lead">Built a digital procurement system that moved procurement and vendor management into one system and cut processing time by 30%, on React, ASP.NET Core and PostgreSQL.</p>
+    </div>
+  </section>
+  <section class="chapter" id="ch-ssh" aria-labelledby="ch-ssh-h">
+    <div class="rail"><span class="yr">2025</span><span class="rng">Apr 2025 – Mar 2026</span></div>
+    <div class="body">
+      <h3 id="ch-ssh-h">Leading a team of seven</h3>
+      <p class="at">Fullstack Developer, PT. Sumber Solusi Hebat</p>
+      <p class="lead">Owned the database schema and backend architecture of a plantation information system, wrote functional specs with business analysts, and led 7 engineers across frontend, backend and interns.</p>
+      <p class="see"><a class="btn" href="#p-pis">The plantation system, in Works <svg aria-hidden="true"><use href="#arr"/></svg></a></p>
+    </div>
+  </section>
+  <section class="chapter cur" id="ch-gk" aria-labelledby="ch-gk-h">
+    <div class="rail"><span class="yr">2026</span><span class="rng">Feb 2026 – now</span></div>
+    <div class="body">
+      <h3 id="ch-gk-h">From building systems to designing them</h3>
+      <p class="at">Solutions Architect, GK Group</p>
+      <p class="lead">Designs integration, system evaluation and infrastructure monitoring across business units, and reviews vendor proposals before they are signed. Maintains AWS infrastructure across multiple accounts: network connectivity, access management and documentation.</p>
+      <p class="see"><a class="btn" href="#p-nms">Network monitoring <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn" href="#p-ams">Asset management <svg aria-hidden="true"><use href="#arr"/></svg></a></p>
+      <div class="also"><h4>Also in this chapter</h4><ul><li><b>Helpdesk for IT, Legal and HC</b><span>Automated each team's ticket flow, service-level targets and satisfaction surveys; co-wrote the technical design.</span><span class="tech">Odoo Online 19, Studio, Make.com</span></li><li><b>HR system vendor evaluation</b><span>Compared vendors for one human capital information system (HCIS), from the users' side.</span><span class="tech">Gap analysis</span></li><li><b>Vendor proposal review</b><span>Recommended cutting one estimate from about 54 to 30–32 man-days.</span><span class="tech">Review of business requirement documents (BRDs)</span></li></ul></div>
+    </div>
+  </section>
+  <section class="chapter next" id="ch-next" aria-labelledby="ch-next-h">
+    <div class="rail"><span class="yr">Next</span><span class="rng">Nov 2026 – May 2030</span></div>
+    <div class="body">
+      <h3 id="ch-next-h">Back to university, alongside the work</h3>
+      <p class="at">Bachelor's Degree, Computer Science, BINUS University</p>
+      <p class="lead">Started in November 2026 while working as a Solutions Architect, expected to finish in May 2030. <a href="#contact">Get in touch</a> about what comes next.</p>
+    </div>
+  </section>
+</section>
+</main>
+<div class="seam"></div>
+<section class="sec" id="skills">
+  <h2>What I do</h2>
+    <ul class="svc">
+      <li><h3>Solution design</h3><p>High- and low-level designs, data flows and proofs of concept, and vendor proposals reviewed before they are signed.</p></li>
+      <li><h3>Integration</h3><p>REST APIs, webhooks and ETL pipelines between ERP, HR and operations systems.</p></li>
+      <li><h3>Monitoring and infrastructure</h3><p>Prometheus, Grafana and Loki on AWS, with alerting that also watches itself.</p></li>
+      <li><h3>Fullstack builds</h3><p>ASP.NET Core, Vue, React and Odoo, from the database schema to the screen.</p></li>
+    </ul>
+  <h3 class="sr">Skills in detail</h3>
+    <div class="rows">
+      <div><span class="k">Architecture and integration</span><span class="v">Solution design (HLD, LLD, data flow), REST APIs, webhooks, ETL, proofs of concept, feasibility analysis</span></div>
+      <div><span class="k">Backend and data</span><span class="v">C# (.NET, ASP.NET Core), Python, SQL Server, PostgreSQL, MySQL, SSIS</span></div>
+      <div><span class="k">Frontend</span><span class="v">Vue.js, React, JavaScript, TypeScript</span></div>
+      <div><span class="k">Cloud and infrastructure</span><span class="v">AWS (EC2, MGN, Transit Gateway, IAM Identity Center), Docker, Cloudflare</span></div>
+      <div><span class="k">Monitoring</span><span class="v">Prometheus, Grafana, Loki, Alertmanager</span></div>
+      <div><span class="k">Platforms and tools</span><span class="v">Odoo, Make, n8n, Snipe-IT, Postman</span></div>
+      <div><span class="k">Familiar with</span><span class="v">Event-driven messaging, Kubernetes, GCP</span></div>
+    </div>
+</section>
+<div class="seam"></div>
+<footer class="sec foot" id="contact">
+  <h2>Let's chat</h2>
+  <p class="pitch">Hiring for solutions architecture, integration or monitoring work? Email is the fastest way to reach me.</p>
+  <p class="big"><a href="mailto:galangbilal@ymail.com">galangbilal@ymail.com</a></p>
+  <div class="btns"><button class="btn main" type="button" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/galang-bilal-farchan" target="_blank" rel="noopener">linkedin.com/in/galang-bilal-farchan</a></div>
+  <p class="small" id="copied" aria-live="polite"></p>
+</footer>
+</div>
+
+<dialog id="lb" aria-label="Enlarged view"><div id="lbBox"></div><div class="bar"><span class="small" id="lbCap"></span><span class="count" id="lbCount"></span><button class="btn" type="button" id="lbPrev">Prev</button><button class="btn" type="button" id="lbNext">Next</button><button class="btn" type="button" id="lbClose">Close</button></div></dialog>
+
+<script>
+{
+  const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d=new Date(), NOW=d.getFullYear()+(d.getMonth()+d.getDate()/32)/12;
+  const roles=[
+    ['Karya Tuban Cemerlang','IT Support',2018,2,2019,1,'ch-kt'],
+    ['Inti Kreasi Teknindo','Software Engineer',2019,7,2019,12,'ch-ikt'],
+    ['Sahassa Panca Manunggal','Software Engineer',2020,8,2024,5,'ch-sahassa'],
+    ['Inovasi Dinamika Solusi','Software Engineer',2024,9,2024,12,'ch-ids'],
+    ['Sumber Solusi Hebat','Fullstack Developer',2025,4,2026,3,'ch-ssh'],
+    ['GK Group','Solutions Architect',2026,2,0,0,'ch-gk']
+  ];
+  const cx=document.createElement('canvas').getContext('2d');
+  const tw=(t,f)=>{cx.font=f+' Inter, sans-serif';return cx.measureText(t).width};
+  const R=roles.map(([co,role,sy,sm,ey,em,id])=>{
+    const yrs=!ey?`${M[sm-1]} ${sy} – now`:sy===ey?`${M[sm-1]} – ${M[em-1]} ${ey}`:`${M[sm-1]} ${sy} – ${M[em-1]} ${ey}`;
+    return {co,role,yrs,id,s:sy+(sm-1)/12,e:ey?ey+em/12:NOW,cur:!ey};
+  });
+  // years building software: sum of every role after IT Support, overlaps counted once
+  {let t=0,last=0;R.slice(1).forEach(o=>{const s=Math.max(o.s,last);if(o.e>s)t+=o.e-s;last=Math.max(last,o.e)});document.getElementById('yrs').textContent=Math.floor(t)+'+';document.getElementById('itY').textContent=Math.floor(NOW-R[0].s)}
+  const T0=2018, T1=Math.max(2027,Math.ceil(NOW+.01));
+  const lk=(o,inner)=>`<a href="#${o.id}" class="go" aria-label="${o.co}, ${o.role}, ${o.yrs}: read the chapter">${inner}</a>`;
+  const label=(o,x,y,anchor)=>`<text x="${x}" y="${y+15}" text-anchor="${anchor}" fill="${o.cur?'var(--sea)':'var(--ink)'}" font-size="15" font-weight="600">${o.co}</text><text x="${x}" y="${y+34}" text-anchor="${anchor}" fill="var(--soft)" font-size="14">${o.role}</text><text x="${x}" y="${y+52}" text-anchor="${anchor}" fill="var(--dusk)" font-size="13">${o.yrs}</text>`;
+  const bar=(x,y,w,h,o)=>`<rect x="${x}" y="${y}" width="${Math.max(w,6)}" height="${Math.max(h,6)}" rx="6" fill="${o.cur?'var(--sea)':'var(--dusk)'}"/>`;
+
+  const drawH=W=>{
+    const X=t=>4+(t-T0)/(T1-T0)*(W-8), rows={u:[],d:[]}, n=R.length;
+    // alternate sides counting back from the current role, which always takes the top row first
+    R.forEach((o,i)=>{o.lw=Math.max(tw(o.co,'600 15px'),tw(o.role,'400 14px'),tw(o.yrs,'400 13px'))+14;o.side=(n-1-i)%2?'d':'u';o.x0=X(o.s)});
+    [...R].sort((a,b)=>b.cur-a.cur).forEach(o=>{
+      o.end=o.x0+o.lw>W; const a=o.end?o.x0-o.lw:o.x0, b=o.end?o.x0:o.x0+o.lw;
+      let k=0; while((rows[o.side][k]||[]).some(([p,q])=>a<q+16&&b>p-16))k++;
+      (rows[o.side][k]=rows[o.side][k]||[]).push([a,b]); o.k=k;
+    });
+    const RH=64,G=20,BH=14,nu=rows.u.length,nd=rows.d.length;
+    const H=6+nu*RH+G+BH+G+nd*RH+30, my=6+nu*RH+G+BH/2;
+    let g='', step=W<820?2:1;
+    for(let y=T0;y<=T1;y+=step){const x=X(y);g+=`<line x1="${x}" x2="${x}" y1="4" y2="${H-24}" stroke="var(--line)"/><text x="${x}" y="${H-6}" font-size="13" fill="var(--dusk)" text-anchor="${y===T0?'start':y>=T1-1?'end':'middle'}">${y}</text>`}
+    g+=`<line x1="${X(R[0].s)}" x2="${X(NOW)}" y1="${my}" y2="${my}" stroke="var(--dusk)" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+    R.forEach(o=>{
+      const top=o.side==='u'?my-BH/2-G-o.k*RH-58:my+BH/2+G+o.k*RH;
+      const y1=o.side==='u'?my-BH/2:my+BH/2, y2=o.side==='u'?top:top+58;
+      g+=`<line x1="${o.x0}" x2="${o.x0}" y1="${y1}" y2="${y2}" stroke="${o.cur?'var(--sea)':'var(--dusk)'}"/>`;
+      g+=lk(o,bar(X(o.s),my-BH/2,X(o.e)-X(o.s),BH,o)+label(o,o.end?o.x0-8:o.x0+8,top,o.end?'end':'start'));
+    });
+    g+=`<circle class="now" cx="${X(NOW)}" cy="${my}" r="6" fill="var(--sea)"/><circle cx="${X(NOW)}" cy="${my}" r="5" fill="var(--sea)" stroke="var(--bg)" stroke-width="2"/>`;
+    return [H,g];
+  };
+
+  const drawV=W=>{
+    const ppy=40, Y=t=>12+(NOW-t)*ppy, bx=48, BW=12, lx=78;
+    let g='', prev=-1e9;
+    for(let y=Math.floor(NOW);y>=T0;y--){g+=`<text x="0" y="${Y(y)+4}" font-size="13" fill="var(--dusk)">${y}</text><line x1="36" x2="${bx-4}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/>`}
+    g+=`<line x1="${bx+BW/2}" x2="${bx+BW/2}" y1="${Y(NOW)}" y2="${Y(R[0].s)}" stroke="var(--dusk)" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+    R.slice().reverse().forEach(o=>{
+      const ty=Y(o.e), by=ty+Math.min((Y(o.s)-ty)/2,10), top=Math.max(ty-6,prev+10); prev=top+58;
+      g+=lk(o,bar(bx,ty,BW,Y(o.s)-ty,o)+label(o,lx,top,'start'))+`<polyline points="${bx+BW+3},${by} ${lx-16},${by} ${lx-6},${top+10}" fill="none" stroke="${o.cur?'var(--sea)':'var(--dusk)'}"/>`;
+    });
+    g+=`<circle class="now" cx="${bx+BW/2}" cy="${Y(NOW)}" r="6" fill="var(--sea)"/>`;
+    return [Math.max(Y(T0)+16,prev+10),g];
+  };
+
+  const fig=document.getElementById('route'), svg=document.getElementById('routeSvg');
+  let lastW=0;
+  const draw=force=>{
+    const W=fig.clientWidth; if(!W||(W===lastW&&!force))return; lastW=W;
+    const [H,g]=W<620?drawV(W):drawH(W);
+    fig.style.height=H+'px'; fig.style.minHeight='0'; svg.innerHTML=g;
+  };
+  const ro=new ResizeObserver(()=>draw()); ro.observe(fig);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>draw(true));
+
+  // carousel: position counter and end states
+  const ph=document.getElementById('phones'), prev=document.getElementById('prev'), next=document.getElementById('next'), count=document.getElementById('count');
+  const figs=[...ph.querySelectorAll('figure')];
+  const step=()=>(figs[0]?figs[0].offsetWidth:200)+16;
+  const go=dir=>ph.scrollBy({left:dir*step(),behavior:'smooth'});
+  const sync=()=>{
+    const max=ph.scrollWidth-ph.clientWidth-2, i=Math.min(figs.length-1,Math.round(ph.scrollLeft/step()));
+    count.textContent=(ph.scrollLeft>=max?figs.length:i+1)+' / '+figs.length;
+    prev.setAttribute('aria-disabled',ph.scrollLeft<=2);next.setAttribute('aria-disabled',ph.scrollLeft>=max);
+  };
+  prev.addEventListener('click',()=>go(-1));next.addEventListener('click',()=>go(1));
+  ph.addEventListener('scroll',sync,{passive:true});
+  const ro2=new ResizeObserver(sync); ro2.observe(ph);
+  ph.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+
+  // lightbox, stepping through the shots of the same project
+  const lb=document.getElementById('lb'), li=document.createElement('img'), lc=document.getElementById('lbCap'), ln=document.getElementById('lbCount');
+  document.getElementById('lbBox').append(li);
+  let set=[], at=0;
+  const box=document.getElementById('lbBox');
+  // the architecture diagram is shown as a copy of its SVG; screenshots go through the shared img
+  const show=()=>{const b=set[at], im=b.querySelector('img'), cap=b.closest('figure').querySelector('figcaption');
+    if(im){li.src=im.src;li.alt=im.alt;box.replaceChildren(li);lc.textContent=cap?cap.textContent:''}
+    else{const g=b.closest('figure').querySelector('svg').cloneNode(true);g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));g.setAttribute('aria-label','Network monitoring architecture');box.replaceChildren(g);box.scrollLeft=0;lc.textContent='Network monitoring architecture. Simplified; addresses, vendors and sizing left out.'}
+    ln.textContent=set.length>1?(at+1)+' / '+set.length:'';
+    document.getElementById('lbPrev').hidden=document.getElementById('lbNext').hidden=set.length<2};
+  const open=b=>{
+    set=[...b.closest('article').querySelectorAll('.shot,.zoom')]; at=set.indexOf(b); show();
+    try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+  };
+  document.querySelectorAll('.shot,.zoom').forEach(b=>b.addEventListener('click',()=>open(b)));
+  document.querySelectorAll('.archwrap svg').forEach(g=>g.addEventListener('click',()=>open(g.closest('figure').querySelector('.zoom'))));
+  const step2=dir=>{at=(at+dir+set.length)%set.length;show()};
+  document.getElementById('lbPrev').addEventListener('click',()=>step2(-1));
+  document.getElementById('lbNext').addEventListener('click',()=>step2(1));
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step2(1);if(e.key==='ArrowLeft')step2(-1)});
+  document.getElementById('lbClose').addEventListener('click',()=>lb.close());
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+  // views: Works and Story tabs, keyboard per the tabs pattern
+  const tabs=[...document.querySelectorAll('[role=tab]')], panels=[...document.querySelectorAll('[role=tabpanel]')];
+  const view=v=>{tabs.forEach(t=>{const on=t.getAttribute('aria-controls')===v;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});panels.forEach(p=>p.hidden=p.id!==v)};
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{view(t.getAttribute('aria-controls'));document.getElementById('works').closest('main').scrollIntoView();try{history.replaceState(null,'','#'+t.getAttribute('aria-controls'))}catch(e){}});
+    t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];n.focus();n.click();e.preventDefault()});
+  });
+  const reveal=t=>{const p=t.closest('[role=tabpanel]');if(p&&p.hidden)view(p.id)};
+  {const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t){reveal(t);if(t.id!=='works'&&t.id!=='story')requestAnimationFrame(()=>t.scrollIntoView())}}
+
+  // theme: follows the device until the visitor picks one, then remembers it
+  const root=document.documentElement, mq=matchMedia('(prefers-color-scheme: dark)'), tb=document.getElementById('theme');
+  const cur=()=>root.dataset.theme||(mq.matches?'dark':'light');
+  const paint=()=>{const c=cur();tb.dataset.cur=c;tb.setAttribute('aria-label',c==='dark'?'Switch to light theme':'Switch to dark theme')};
+  tb.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}paint()});
+  mq.addEventListener('change',paint); paint();
+
+  // in-page links scroll directly, which also holds inside sandboxed frames where hash jumps can be ignored
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t=a&&document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();reveal(t);t.scrollIntoView();t.setAttribute('tabindex','-1');t.focus({preventScroll:true})});
+
+  const out=document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click',()=>{
+    navigator.clipboard.writeText('galangbilal@ymail.com').then(()=>{out.textContent='Email copied.'},()=>{out.textContent='Copy was blocked here. The address is galangbilal@ymail.com.'});
+  });
+}
+</script>
+</body>
+</html>
