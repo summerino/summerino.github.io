@@ -7,6 +7,10 @@ Personal site of Galang Bilal Farchan, Solutions Architect and Fullstack Develop
 The site has two views:
 
 - **Works:** selected projects, each with screenshots and a write-up. They cover a network monitoring platform on AWS, a plantation information system on Odoo, Laras ERP, and IT asset management.
+  - Laras ERP has live demos of the web app and of Laras Lapangan, its mobile app for salesmen, warehouse staff and customers.
+    - Web demo: https://erp-frontend.verano.workers.dev
+    - Mobile demo: https://erp-mobile.verano.workers.dev
+    - Sources: [erp-api](https://github.com/summerino/erp-api), [erp-frontend](https://github.com/summerino/erp-frontend) and [erp-mobile](https://github.com/summerino/erp-mobile).
 - **Story:** a career timeline from 2013 to now, told in chapters.
 
 It has light and dark themes. It follows the visitor's device setting until they pick one with the toggle.
