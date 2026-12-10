@@ -297,17 +297,19 @@ dialog .bar span{flex:1 1 16em}
   <article class="proj flip" id="p-erp">
     <div class="text">
       <h3 class="pt">Laras, an ERP for distribution companies</h3>
-      <p class="lead">A multi-tenant ERP I built at PT. Sahassa Panca Manunggal for purchasing, sales, inventory, accounting and finance. In 2026 I moved it to .NET 10 and put it online as a public demo.</p>
+      <p class="lead">A multi-tenant ERP I built at PT. Sahassa Panca Manunggal for purchasing, sales, inventory, accounting and finance. In 2026 I moved it to .NET 10, hardened it, added a mobile app and put both online as public demos.</p>
       <ul>
         <li>Each tenant gets its own SQL Server database, migrated and seeded on startup, behind a shared catalog of tenants and users.</li>
         <li>Complete document flows with approvals: order, delivery or receipt, invoice, return. Includes receivable and payable aging.</li>
         <li>Transactions post to the ledger automatically, feeding the trial balance, balance sheet, income statement and month-end closing.</li>
-        <li>JWT auth with per-role menu and action permissions. Also covers fixed assets, expedition, attendance, and mobile sales and warehouse endpoints.</li>
+        <li>JWT auth with per-role menu and action permissions. Also covers fixed assets, expedition and attendance.</li>
+        <li>Laras Lapangan, an installable mobile web app for salesmen, warehouse staff and customers: visit routes with GPS check-in, orders with promotions, signed receiving and loading, and self-ordering.</li>
+        <li>The 2026 revival fixed SQL injection in report filters, upload path traversal and stored XSS, corrected stock and payment arithmetic, and got report printing working on Linux.</li>
         <li>Raised operational efficiency by 25% and cut manual data processing by 40%.</li>
       </ul>
-      <div class="btns"><a class="btn main" href="https://erp-frontend.verano.workers.dev" target="_blank" rel="noopener">Open live demo <svg aria-hidden="true"><use href="#ext"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(opens in a new tab)</span></a><a class="btn" href="https://github.com/summerino/erp-api" target="_blank" rel="noopener">API source</a><a class="btn" href="https://github.com/summerino/erp-frontend" target="_blank" rel="noopener">Frontend source</a></div>
-      <div class="demo">Demo login <code>demo@erp.dev</code> / <code>demo1234</code>. The demo opens in a new tab. Its data resets daily at 03:00 WIB, and the first visit can take up to a minute while the server wakes; the screenshots here show the same screens.</div>
-      <dl><dt>Role</dt><dd>Software Engineer</dd><dt>When</dt><dd>2020 – 2024, revived 2026</dd><dt>Stack</dt><dd>ASP.NET Core (.NET 10), EF Core, SQL Server, Vue 2.7, Vuetify, Chart.js, Docker, Cloudflare Workers</dd></dl>
+      <div class="btns"><a class="btn main" href="https://erp-frontend.verano.workers.dev" target="_blank" rel="noopener">Open live demo <svg aria-hidden="true"><use href="#ext"/></svg><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">(opens in a new tab)</span></a><a class="btn" href="https://erp-mobile.verano.workers.dev" target="_blank" rel="noopener">Mobile app demo</a><a class="btn" href="https://github.com/summerino/erp-api" target="_blank" rel="noopener">API source</a><a class="btn" href="https://github.com/summerino/erp-frontend" target="_blank" rel="noopener">Frontend source</a><a class="btn" href="https://github.com/summerino/erp-mobile" target="_blank" rel="noopener">Mobile source</a></div>
+      <div class="demo">Demo login <code>demo@erp.dev</code> / <code>demo1234</code>. Mobile app: <code>penjual@erp.dev</code>, <code>gudang@erp.dev</code> or <code>pelanggan@erp.dev</code>, same password. The demos open in a new tab. Its data resets daily at 03:00 WIB, and the first visit can take up to a minute while the server wakes; the screenshots here show the same web screens.</div>
+      <dl><dt>Role</dt><dd>Software Engineer</dd><dt>When</dt><dd>2020 – 2024, revived 2026</dd><dt>Stack</dt><dd>ASP.NET Core (.NET 10), EF Core, SQL Server, Vue 2.7, Vuetify, Chart.js, Vue 3 PWA, Docker, Azure Container Apps, Azure SQL, Cloudflare Workers</dd></dl>
     </div>
     <div>
       <figure><button class="shot" type="button"><img decoding="async" src="img/erp-dashboard.webp" width="1440" height="900" alt="Laras dashboard with three-month sales and purchases, overdue receivables, a sales versus purchases chart and an approval queue"></button><figcaption>Dashboard: sales against purchases, overdue receivables, approval queue.</figcaption></figure>
