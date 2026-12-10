@@ -152,6 +152,8 @@ dd{margin:0;color:var(--soft)}
 figure{margin:0}
 figcaption{font-size:14px;color:var(--soft);padding:8px 2px 0}
 .thumbs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.thumbs.withphone{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.thumbs .stack{display:grid;gap:16px}
 .phones{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-color:var(--dusk) transparent}
 .phones figure{flex:0 0 min(210px,62%);scroll-snap-align:start}
 .phones .shot{border-radius:18px}
@@ -189,7 +191,7 @@ dialog .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-cont
 dialog .bar span{flex:1 1 16em}
 @media(max-width:900px){.proj,.proj.flip{grid-template-columns:minmax(0,1fr)}.proj.flip .text{order:0}.rows{grid-template-columns:minmax(0,1fr)}.also li{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .grid{grid-template-columns:minmax(0,1fr)}.portrait{order:-1;max-width:180px}.sum{grid-template-columns:minmax(0,1fr)}.cards,.svc{grid-template-columns:minmax(0,1fr)}.cols,.media-nms,.media-nms .stack2{grid-template-columns:minmax(0,1fr)}.rows div{grid-template-columns:minmax(0,1fr)}.chapter{grid-template-columns:3.6rem minmax(0,1fr);gap:0 18px}.rail{padding:40px 14px 0 0}.rail .yr{font-size:20px;letter-spacing:-.01em;position:static}.rail .rng{display:none}.rail::after{top:44px}.body{padding-block:34px 40px}.proj{padding:14px}}
-@media(max-width:640px){.top .in{grid-template-columns:auto 1fr}.top .me{display:none}.tabs button{padding:0 11px}.top .act .btn{padding:0 14px}.thumbs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.top .in{grid-template-columns:auto 1fr}.top .me{display:none}.tabs button{padding:0 11px}.top .act .btn{padding:0 14px}.thumbs,.thumbs.withphone{grid-template-columns:minmax(0,1fr)}.thumbs .phone{max-width:240px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -313,9 +315,12 @@ dialog .bar span{flex:1 1 16em}
     </div>
     <div>
       <figure><button class="shot" type="button"><img decoding="async" src="img/erp-dashboard.webp" width="1440" height="900" alt="Laras dashboard with three-month sales and purchases, overdue receivables, a sales versus purchases chart and an approval queue"></button><figcaption>Dashboard: sales against purchases, overdue receivables, approval queue.</figcaption></figure>
-      <div class="thumbs">
+      <div class="thumbs withphone">
+        <div class="stack">
         <figure><button class="shot" type="button"><img decoding="async" src="img/erp-invoice.webp" width="1440" height="900" alt="Sales invoice list with search, filters and status"></button><figcaption>Sales invoices.</figcaption></figure>
         <figure><button class="shot" type="button"><img decoding="async" src="img/erp-coa.webp" width="1440" height="900" alt="Chart of accounts tree"></button><figcaption>Chart of accounts.</figcaption></figure>
+        </div>
+        <figure class="phone"><button class="shot" type="button"><img decoding="async" src="img/erp-mobile.webp" width="560" height="1212" alt="Laras Lapangan salesman home screen on a phone: attendance check-in, sales this month, today's visits and the next customer on the route"></button><figcaption>Mobile app, salesman home.</figcaption></figure>
       </div>
     </div>
   </article>
